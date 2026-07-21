@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.freeagent-tokens.json
+CREDENTIALS.md
+.DS_Store
+scratchpad/**
