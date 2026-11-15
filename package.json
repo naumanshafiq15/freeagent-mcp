@@ -1,7 +1,7 @@
 {
   "name": "@crowdform/freeagent-mcp",
   "version": "0.1.0",
-  "description": "Unofficial MCP server for the FreeAgent accounting API — accounts, invoices, bills and bank reconciliation",
+  "description": "Unofficial MCP server for the FreeAgent accounting API \u2014 accounts, invoices, bills and bank reconciliation",
   "type": "module",
   "license": "MIT",
   "author": "Leo Mercier",
@@ -36,16 +36,18 @@
     "dev": "tsx src/index.ts",
     "auth": "tsx src/auth-cli.ts",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "start": "node dist/http.js",
+    "start:stdio": "node dist/index.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
-    "zod": "^3.24.1"
+    "zod": "^3.24.1",
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.2"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "tsx": "^4.19.2"
   },
   "engines": {
     "node": ">=18"

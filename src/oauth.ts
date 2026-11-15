@@ -4,6 +4,11 @@ import { writeTokens, StoredTokens, StoredCompany } from "./token-store.js";
 export const AUTH_PORT = 8462;
 export const REDIRECT_URI = `http://localhost:${AUTH_PORT}/callback`;
 
+/** Resolved at call time so the hosted server can set FREEAGENT_REDIRECT_URI after imports. */
+export function getRedirectUri(): string {
+  return process.env.FREEAGENT_REDIRECT_URI || REDIRECT_URI;
+}
+
 interface TokenResponse {
   access_token: string;
   refresh_token?: string;
@@ -30,7 +35,7 @@ export function buildAuthUrl(config: Config, state: string): string {
   const url = new URL(config.authUrl);
   url.searchParams.set("client_id", config.clientId);
   url.searchParams.set("response_type", "code");
-  url.searchParams.set("redirect_uri", REDIRECT_URI);
+  url.searchParams.set("redirect_uri", getRedirectUri());
   url.searchParams.set("state", state);
   return url.toString();
 }
@@ -39,7 +44,7 @@ export async function exchangeAuthCode(config: Config, code: string): Promise<St
   const data = await tokenRequest(config, {
     grant_type: "authorization_code",
     code,
-    redirect_uri: REDIRECT_URI,
+    redirect_uri: getRedirectUri(),
   });
   if (!data.refresh_token) throw new Error("Token response contained no refresh_token");
   return {

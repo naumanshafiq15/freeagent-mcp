@@ -33,6 +33,8 @@ export interface Config {
   authUrl: string;
   tokenUrl: string;
   tokenPath: string;
+  /** Remote (HTTP) mode: URL the user opens to authorise FreeAgent, if running as a hosted server */
+  remoteAuthUrl?: string;
 }
 
 export function loadConfig(): Config {

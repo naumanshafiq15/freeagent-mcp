@@ -101,6 +101,29 @@ export function registerAuthTools(server: McpServer, client: FreeAgentClient, co
       },
     },
     safe(async ({ force, open_browser = true }) => {
+      // Hosted (HTTP) mode: the server has its own public callback, so just hand back the link.
+      if (config.remoteAuthUrl) {
+        const tokens = readTokens(config.tokenPath);
+        if (tokens && !force) {
+          try {
+            const company = await verifyToken(config, tokens.access_token);
+            return jsonResult({
+              already_connected: true,
+              organisation: company,
+              note: "Pass force=true to re-authorize anyway.",
+            });
+          } catch {
+            // fall through to re-auth link
+          }
+        }
+        return jsonResult({
+          status: "awaiting_approval",
+          authorization_url: config.remoteAuthUrl,
+          instructions:
+            "Ask the user to open the authorization URL and click 'Approve' on FreeAgent. " +
+            "Tokens are saved on the server automatically; then call check_auth_status to confirm.",
+        });
+      }
       if (!force) {
         const tokens = readTokens(config.tokenPath);
         if (tokens) {
