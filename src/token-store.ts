@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync, chmodSync } from "node:fs";
+import { readFileSync, writeFileSync, chmodSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 
 /** The organisation the stored tokens belong to, captured at authorization time. */
 export interface StoredCompany {
@@ -29,6 +30,7 @@ export function readTokens(path: string): StoredTokens | null {
 }
 
 export function writeTokens(path: string, tokens: StoredTokens): void {
+  mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, JSON.stringify(tokens, null, 2) + "\n");
   chmodSync(path, 0o600);
 }
